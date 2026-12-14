@@ -464,6 +464,11 @@
                 <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">Form</div>
                 <div id="hudFormScore" class="font-mono-num text-sm sm:text-base font-bold text-[#22F07D] mt-1">--%</div>
               </div>
+              <div class="h-7 w-px bg-white/10"></div>
+              <div class="leading-none" title="Live MET-based calorie burn for this set">
+                <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">Kcal</div>
+                <div id="hudKcal" class="font-mono-num text-sm sm:text-base font-bold text-amber-300 mt-1">0.0</div>
+              </div>
               <div class="hidden sm:block h-7 w-px bg-white/10"></div>
               <div class="hidden sm:block leading-none">
                 <div id="hudPrimaryAngleLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Knee</div>
@@ -710,9 +715,9 @@
               <div id="kpiMidLabel" class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Tempo</div>
               <div id="kpiMidVal" class="font-mono-num text-sm font-bold text-slate-100 mt-0.5">--s</div>
             </div>
-            <div class="rounded-lg bg-[#090D13] border border-white/[0.05] px-2.5 py-2 text-center">
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Est. Kcal</div>
-              <div id="kpiKcal" class="font-mono-num text-sm font-bold text-slate-100 mt-0.5">0.0</div>
+            <div class="rounded-lg bg-[#090D13] border border-white/[0.05] px-2.5 py-2 text-center" title="MET-based calorie estimate for this set">
+              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Kcal Burned</div>
+              <div id="kpiKcal" class="font-mono-num text-sm font-bold text-amber-300 mt-0.5">0.0</div>
             </div>
           </div>
 
@@ -780,6 +785,21 @@
                 <button type="button" class="seg-btn active" data-cd="0">Off</button>
                 <button type="button" class="seg-btn" data-cd="3">3s</button>
                 <button type="button" class="seg-btn" data-cd="5">5s</button>
+              </div>
+            </div>
+
+            <div class="h-px bg-white/[0.06]"></div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-medium text-slate-200">Body Weight</div>
+                <div class="text-[11px] text-slate-400">Drives live MET calorie math (25–300 kg)</div>
+              </div>
+              <div class="flex shrink-0 items-center gap-1.5">
+                <input id="weightKgInput" type="number" inputmode="decimal" min="25" max="300" step="0.5" value="70"
+                  class="w-20 rounded-lg border border-white/10 bg-[#080B10] px-2 py-1 text-right font-mono-num text-xs font-bold text-slate-100"
+                  aria-label="Body weight in kilograms" title="Body weight in kilograms (default 70 kg)">
+                <span class="text-[11px] font-semibold text-slate-400">kg</span>
               </div>
             </div>
 
@@ -886,7 +906,7 @@
 
       <div class="p-4 overflow-y-auto space-y-3">
         <!-- Summary KPIs -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
           <div class="rounded-xl bg-[#080B10] border border-white/[0.06] p-2.5 text-center">
             <div class="text-[10px] font-semibold uppercase text-slate-400">Sets</div>
             <div id="histTotalSets" class="font-mono-num text-lg font-bold text-white mt-0.5">0</div>
@@ -902,6 +922,10 @@
           <div class="rounded-xl bg-[#080B10] border border-white/[0.06] p-2.5 text-center">
             <div class="text-[10px] font-semibold uppercase text-slate-400">Plank Hold</div>
             <div id="histTotalPlank" class="font-mono-num text-lg font-bold text-amber-300 mt-0.5">0s</div>
+          </div>
+          <div class="rounded-xl bg-[#080B10] border border-white/[0.06] p-2.5 text-center">
+            <div class="text-[10px] font-semibold uppercase text-slate-400">Kcal Burned</div>
+            <div id="histTotalKcal" class="font-mono-num text-lg font-bold text-orange-400 mt-0.5">0.0</div>
           </div>
         </div>
 
@@ -935,6 +959,15 @@
             <li>Use <strong class="text-white">Side Profile</strong> for squats, push-ups, lunges, and planks; use <strong class="text-white">Front View</strong> for shoulder presses and jumping jacks.</li>
             <li>Use <strong class="text-white">Flip Camera</strong> to switch between front (mirrored like a gym mirror) and rear (un-mirrored true view). Canvas degree labels always remain crisp and readable.</li>
             <li>If your camera feed crops your feet or hands on a tall phone, switch <strong class="text-white">Overlays → Video Framing</strong> to <strong class="text-white">Fit All</strong>.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-[11px] text-amber-400 mb-1.5">MET Calorie Tracking</h3>
+          <ul class="space-y-1.5 list-disc pl-4 text-slate-300 leading-relaxed">
+            <li>Live burn uses the ACSM formula <code class="font-mono-num text-[10px] text-[#22F07D]">kcal = (MET × kg × 3.5 ÷ 200) × minutes</code> with Compendium of Physical Activities MET values per exercise.</li>
+            <li>Each exercise uses its active MET while you move through a rep (or hold a plank) and drops to a resting <strong class="text-white">1.5 MET</strong> between sets so rest does not inflate active burn.</li>
+            <li>Set your <strong class="text-white">Body Weight</strong> in the Coaching tab (defaults to 70 kg) — it is saved locally in your browser.</li>
+            <li>Tracking pauses calorie accumulation while the workout is paused, during countdowns, or when the tab is hidden.</li>
           </ul>
         </div>
         <div>
@@ -982,8 +1015,33 @@
 
     const STORAGE_KEYS = {
       HISTORY: 'aisthesisai_history_v1',
-      SETTINGS: 'aisthesisai_settings_v1'
+      SETTINGS: 'aisthesisai_settings_v1',
+      WEIGHT: 'aisthesisai_weight_kg_v1'
     };
+
+    // Clamp + sanitize a user-supplied body weight (kg). Falls back to 70 kg.
+    function sanitizeWeightKg(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n) || n <= 0) return CALORIE_CONFIG.DEFAULT_WEIGHT_KG;
+      return Math.max(CALORIE_CONFIG.MIN_WEIGHT_KG, Math.min(CALORIE_CONFIG.MAX_WEIGHT_KG, n));
+    }
+
+    function loadWeightKg() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.WEIGHT);
+        if (raw !== null) {
+          const parsed = Number(raw);
+          if (Number.isFinite(parsed) && parsed > 0) return sanitizeWeightKg(parsed);
+        }
+      } catch (_) {}
+      return CALORIE_CONFIG.DEFAULT_WEIGHT_KG;
+    }
+
+    function persistWeightKg() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.WEIGHT, String(sanitizeWeightKg(state.weightKg)));
+      } catch (_) {}
+    }
 
     const STATUS_COLORS = {
       good: '#22F07D',
@@ -1032,6 +1090,17 @@
 
     const RING_CIRCUMFERENCE = 2 * Math.PI * 33; // ~207.35
 
+    // MET-based calorie engine constants (ACSM / Compendium of Physical Activities)
+    // kcal = ((MET * weightKg * 3.5) / 200) * deltaMinutes
+    const CALORIE_CONFIG = {
+      DEFAULT_WEIGHT_KG: 70,
+      MIN_WEIGHT_KG: 25,
+      MAX_WEIGHT_KG: 300,
+      RESTING_MET: 1.5,        // resting / inactivity burn (~1.5 MET)
+      DEFAULT_ACTIVE_MET: 3.5, // safe fallback if an exercise MET is missing
+      MAX_DELTA_SEC: 1.0       // clamp each tick's Δt so backgrounded/paused tabs never spike burn
+    };
+
     // =========================================================================
     // 2. BIOMECHANICAL EXERCISE LIBRARY
     // =========================================================================
@@ -1045,7 +1114,7 @@
         direction: 'down', // Primary angle decreases to hit peak target
         defaultGoal: 12,
         goalStep: 2,
-        kcalPerUnit: 0.36,
+        met: 5.0, // Compendium 02052 — resistance training, squats, slow or explosive effort
         primaryLabel: 'Knee',
         angleTip: 'Film from a 45°–90° side profile with shoulders, hips, knees & ankles visible.',
         phases: ['Stand', 'Lower', 'Parallel', 'Drive'],
@@ -1077,7 +1146,7 @@
         direction: 'down',
         defaultGoal: 12,
         goalStep: 2,
-        kcalPerUnit: 0.34,
+        met: 3.8, // Compendium 02022 — calisthenics (push-ups), moderate effort
         primaryLabel: 'Elbow',
         angleTip: 'Place camera low on the floor to your side showing head to ankles.',
         phases: ['Plank', 'Lower', 'Chest Low', 'Press'],
@@ -1109,7 +1178,7 @@
         direction: 'down',
         defaultGoal: 12,
         goalStep: 2,
-        kcalPerUnit: 0.18,
+        met: 3.5, // Compendium 02054 — resistance training, 8–15 reps at varied resistance
         primaryLabel: 'Elbow',
         angleTip: 'Stand sideways or at 45° with your working arm unobstructed.',
         phases: ['Extend', 'Curl Up', 'Squeeze', 'Lower'],
@@ -1141,7 +1210,7 @@
         direction: 'up', // Primary angle increases overhead to lockout
         defaultGoal: 10,
         goalStep: 2,
-        kcalPerUnit: 0.28,
+        met: 3.5, // Compendium 02054 — resistance training (overhead press), varied resistance
         primaryLabel: 'Elbow',
         angleTip: 'Face the camera with enough headroom for full overhead lockout.',
         phases: ['Rack', 'Press Up', 'Lockout', 'Lower'],
@@ -1173,7 +1242,7 @@
         direction: 'down',
         defaultGoal: 12,
         goalStep: 2,
-        kcalPerUnit: 0.38,
+        met: 3.8, // Compendium 02022 — calisthenics (lunges), moderate effort
         primaryLabel: 'Knee',
         angleTip: 'Turn sideways so both front and rear knees are clearly visible.',
         phases: ['Stand', 'Step Down', '90° Low', 'Rise'],
@@ -1204,7 +1273,7 @@
         direction: 'up',
         defaultGoal: 20,
         goalStep: 5,
-        kcalPerUnit: 0.22,
+        met: 7.5, // Compendium 02020 — calisthenics (jumping jacks), vigorous effort
         primaryLabel: 'Arms',
         angleTip: 'Face the camera with extra clearance above your hands and beside your feet.',
         phases: ['Close', 'Jump Out', 'Overhead', 'Return'],
@@ -1235,7 +1304,7 @@
         direction: 'hold',
         defaultGoal: 45, // seconds of good-form hold
         goalStep: 15,
-        kcalPerUnit: 0.08, // per second held
+        met: 2.8, // Compendium 02024 — calisthenics (plank), light effort
         primaryLabel: 'Body',
         angleTip: 'Place camera low to the side showing shoulders, hips, and ankles.',
         phases: ['Setup', 'Align', 'Holding', 'Adjust'],
@@ -1403,6 +1472,7 @@
     const state = {
       settings: loadSettings(),
       history: loadHistory(),
+      weightKg: loadWeightKg(),
       exerciseId: 'squat',
       goals: {
         squat: 12, pushup: 12, curl: 12, press: 10, lunge: 12, jack: 20, plank: 45
@@ -1444,6 +1514,11 @@
       repFrameCount: 0,
       lastRepCompletedTs: 0,
       activeSeconds: 0,
+      // MET calorie accounting for the current set
+      caloriesBurned: 0,       // total kcal for this set (active + resting)
+      activeCalories: 0,       // kcal while moving through reps / holding plank (active MET)
+      restingCalories: 0,      // kcal while idle / resting (resting MET)
+      lastCalorieTs: 0,        // last frame timestamp used for the calorie Δt
       holdGoodSeconds: 0,
       holdTotalSeconds: 0,
       holdScoreSum: 0,
@@ -1550,6 +1625,8 @@
       kpiMidLabel: $('kpiMidLabel'),
       kpiMidVal: $('kpiMidVal'),
       kpiKcal: $('kpiKcal'),
+      hudKcal: $('hudKcal'),
+      weightKgInput: $('weightKgInput'),
       phaseStrip: $('phaseStrip'),
 
       confidenceLabel: $('confidenceLabel'),
@@ -1576,6 +1653,7 @@
       histTotalReps: $('histTotalReps'),
       histAvgScore: $('histAvgScore'),
       histTotalPlank: $('histTotalPlank'),
+      histTotalKcal: $('histTotalKcal'),
       historyList: $('historyList'),
       exportCsvBtn: $('exportCsvBtn'),
       exportJsonBtn: $('exportJsonBtn'),
@@ -2635,12 +2713,13 @@
       const ex = EXERCISES[state.exerciseId];
       audio.playSetComplete();
       audio.speak(`Set ${state.setNumber} complete! Great work.`, { priority: 'system', force: true });
+      const kcalText = formatKcal(state.caloriesBurned);
       saveCurrentSetToHistory(true);
 
       if (state.settings.autoRest) {
         startRestCountdown(45);
       } else {
-        showToast(`Set ${state.setNumber} target reached! Saved to history.`, 3200);
+        showToast(`Set ${state.setNumber} target reached! Saved to history · ${kcalText} kcal.`, 3200);
       }
     }
 
@@ -3429,7 +3508,6 @@
           ? Math.round((state.holdGoodSeconds / state.holdTotalSeconds) * 100)
           : 0;
         els.kpiMidVal.textContent = state.holdTotalSeconds > 0.2 ? `${pct}%` : '--%';
-        els.kpiKcal.textContent = (state.holdGoodSeconds * ex.kcalPerUnit).toFixed(1);
       } else {
         els.kpiMidLabel.textContent = 'Avg Tempo';
         if (state.repLog.length) {
@@ -3438,8 +3516,11 @@
         } else {
           els.kpiMidVal.textContent = '--s';
         }
-        els.kpiKcal.textContent = (state.reps * ex.kcalPerUnit).toFixed(1);
       }
+      // Live MET-based calorie burn (panel KPI + camera HUD)
+      const liveKcalText = formatKcal(state.caloriesBurned);
+      els.kpiKcal.textContent = liveKcalText;
+      els.hudKcal.textContent = liveKcalText;
 
       // Primary Angle & ROM Depth Gauge
       if (analysis) {
@@ -3560,11 +3641,77 @@
     }
 
     // =========================================================================
-    // 14. MAIN ANIMATION & INFERENCE LOOP
+    // 14. MET-BASED CALORIE ENGINE
+    //     kcal = ((MET * weightKg * 3.5) / 200) * deltaMinutes
+    //     Active exercise MET while moving, resting MET (~1.5) while idle.
+    // =========================================================================
+    function getActiveMet(ex) {
+      if (ex && Number.isFinite(ex.met) && ex.met > 0) return ex.met;
+      return CALORIE_CONFIG.DEFAULT_ACTIVE_MET;
+    }
+
+    function kcalForInterval(met, weightKg, deltaSec) {
+      if (!Number.isFinite(deltaSec) || deltaSec <= 0) return 0;
+      const safeMet = Number.isFinite(met) && met > 0 ? met : CALORIE_CONFIG.DEFAULT_ACTIVE_MET;
+      const safeWeight = sanitizeWeightKg(weightKg);
+      const deltaMinutes = deltaSec / 60;
+      return ((safeMet * safeWeight * 3.5) / 200) * deltaMinutes;
+    }
+
+    function formatKcal(kcal) {
+      const n = Number(kcal);
+      if (!Number.isFinite(n) || n <= 0) return '0.0';
+      return n >= 100 ? String(Math.round(n)) : n.toFixed(1);
+    }
+
+    function isCalorieActivityPaused() {
+      if (state.sourceMode === 'idle') return true;
+      if (state.paused || state.isCountingDown) return true;
+      if (document.visibilityState === 'hidden') return true;
+      return false;
+    }
+
+    /** Active exercise MET only while the athlete is moving through a rep or holding a plank. */
+    function isActiveMovementPhase(ex) {
+      if (!ex || state.isResting) return false;
+      if (state.lastAnalysis && state.lastAnalysis.valid === false) return false;
+      if (ex.mode === 'hold') return state.phase === 'bottom';
+      return state.phase === 'down' || state.phase === 'bottom' || state.phase === 'up';
+    }
+
+    function accumulateCalories(nowMs) {
+      const ts = Number.isFinite(nowMs) ? nowMs : performance.now();
+      const prev = state.lastCalorieTs;
+      state.lastCalorieTs = ts;
+      if (!Number.isFinite(prev) || prev <= 0) return; // first frame = baseline only
+      const rawDeltaSec = (ts - prev) / 1000;
+      if (!Number.isFinite(rawDeltaSec) || rawDeltaSec <= 0) return;
+
+      // Paused / counting down / hidden tab: hold the baseline, never credit the gap.
+      if (isCalorieActivityPaused()) return;
+      // Clamp guard against giant Δt spikes (backgrounded tab, long stall, debugger pause)
+      const deltaSec = Math.min(rawDeltaSec, CALORIE_CONFIG.MAX_DELTA_SEC);
+      // Only accrue while a body is actually being tracked by the pose loop.
+      if (!state.lastLandmarks) return;
+
+      const ex = EXERCISES[state.exerciseId];
+      const active = isActiveMovementPhase(ex);
+      const met = active ? getActiveMet(ex) : CALORIE_CONFIG.RESTING_MET;
+      const kcal = kcalForInterval(met, state.weightKg, deltaSec);
+      if (kcal <= 0) return;
+
+      state.caloriesBurned += kcal;
+      if (active) state.activeCalories += kcal;
+      else state.restingCalories += kcal;
+    }
+
+    // =========================================================================
+    // 15. MAIN ANIMATION & INFERENCE LOOP
     // =========================================================================
     function startLoop() {
       stopLoop();
       state.lastFrameTs = performance.now();
+      state.lastCalorieTs = 0; // re-baseline the MET Δt on every (re)start
       const tick = (nowMs) => {
         if (state.sourceMode === 'idle') return;
         const dt = Math.min(0.12, Math.max(0, (nowMs - state.lastFrameTs) / 1000));
@@ -3617,6 +3764,9 @@
           updateTelemetryUI(state.lastAnalysis);
         }
 
+        // MET calorie accounting runs after this frame's pose/phase update
+        accumulateCalories(nowMs);
+
         state.rafId = requestAnimationFrame(tick);
       };
       state.rafId = requestAnimationFrame(tick);
@@ -3630,7 +3780,7 @@
     }
 
     // =========================================================================
-    // 15. CAMERA, FLIP CAMERA, VIDEO FILE & DEMO CONTROLLERS
+    // 16. CAMERA, FLIP CAMERA, VIDEO FILE & DEMO CONTROLLERS
     // =========================================================================
     async function requestWakeLock() {
       try {
@@ -3678,8 +3828,10 @@
       state.paused = false;
       state.lastVideoTime = -1;
       state.lastLandmarks = null;
+      state.lastAnalysis = null;
       state.smoothedLandmarks = null;
       state.fpsSmoothed = 0;
+      state.lastCalorieTs = 0;
 
       if (keepIdle) {
         state.sourceMode = 'idle';
@@ -3943,6 +4095,8 @@
         els.stageOverlayModal.classList.add('hidden');
         state.lastFrameTs = performance.now();
       }
+      // Re-baseline the calorie Δt so paused time can never be credited as burn
+      state.lastCalorieTs = 0;
       syncControlButtons();
     }
 
@@ -3995,9 +4149,10 @@
       els.stageOverlayModal.classList.remove('hidden');
       els.overlayEyebrow.textContent = `Set ${state.setNumber} Complete · Logged`;
       els.overlayBigNum.textContent = `${left}s`;
+      const kcalSummary = `${formatKcal(state.caloriesBurned)} kcal burned`;
       els.overlaySubtext.textContent = avg !== null
-        ? `Rest before Set ${state.setNumber + 1}. Average form score: ${avg}%.`
-        : `Catch your breath before Set ${state.setNumber + 1}.`;
+        ? `Rest before Set ${state.setNumber + 1}. Average form score: ${avg}% · ${kcalSummary}.`
+        : `Catch your breath before Set ${state.setNumber + 1} · ${kcalSummary}.`;
       els.overlayActions.innerHTML = `
         <button id="addRestBtn" type="button" class="ctrl-btn px-3.5 py-2 text-xs">+15s</button>
         <button id="nextSetNowBtn" type="button" class="ctrl-btn btn-primary-lime px-4 py-2 text-xs">Start Set ${state.setNumber + 1}</button>
@@ -4065,7 +4220,7 @@
     }
 
     // =========================================================================
-    // 16. EXERCISE SELECTION & SET RESET
+    // 17. EXERCISE SELECTION & SET RESET
     // =========================================================================
     function renderExerciseRibbon() {
       els.exerciseRibbon.innerHTML = EXERCISE_ORDER.map((id) => {
@@ -4152,6 +4307,10 @@
       state.repWarnCounts = {};
       state.repFrameCount = 0;
       state.activeSeconds = 0;
+      state.caloriesBurned = 0;
+      state.activeCalories = 0;
+      state.restingCalories = 0;
+      state.lastCalorieTs = 0;
       state.holdGoodSeconds = 0;
       state.holdTotalSeconds = 0;
       state.holdScoreSum = 0;
@@ -4182,7 +4341,7 @@
     }
 
     // =========================================================================
-    // 17. SESSION HISTORY (LOCALSTORAGE) + CSV / JSON EXPORT
+    // 18. SESSION HISTORY (LOCALSTORAGE) + CSV / JSON EXPORT
     // =========================================================================
     function saveCurrentSetToHistory(auto = false) {
       const ex = EXERCISES[state.exerciseId];
@@ -4195,7 +4354,7 @@
       }
 
       const score = computeAverageScore() ?? 100;
-      const kcal = Number(((isHold ? state.holdGoodSeconds : state.reps) * ex.kcalPerUnit).toFixed(1));
+      const kcal = Number(state.caloriesBurned.toFixed(1));
       const record = {
         id: Date.now() + Math.random().toString(16).slice(2, 6),
         ts: new Date().toISOString(),
@@ -4217,7 +4376,7 @@
 
       if (!auto) {
         audio.playTargetTick();
-        showToast(`Saved: ${ex.name} · ${amount}${isHold ? 's' : ' reps'} (${score}%)`);
+        showToast(`Saved: ${ex.name} · ${amount}${isHold ? 's' : ' reps'} · ${formatKcal(kcal)} kcal (${score}%)`);
         state.setNumber++;
         resetSetState({ keepSetNum: true, silent: true });
       }
@@ -4236,11 +4395,13 @@
       const totalReps = items.filter((i) => i.mode === 'reps').reduce((a, b) => a + b.amount, 0);
       const totalPlank = items.filter((i) => i.mode === 'hold').reduce((a, b) => a + b.amount, 0);
       const avgScore = totalSets ? Math.round(items.reduce((a, b) => a + b.score, 0) / totalSets) : null;
+      const totalKcal = items.reduce((a, b) => a + (Number.isFinite(b.kcal) ? b.kcal : 0), 0);
 
       els.histTotalSets.textContent = String(totalSets);
       els.histTotalReps.textContent = String(totalReps);
       els.histAvgScore.textContent = avgScore !== null ? `${avgScore}%` : '--%';
       els.histTotalPlank.textContent = `${totalPlank}s`;
+      els.histTotalKcal.textContent = formatKcal(totalKcal);
 
       if (!items.length) {
         els.historyList.innerHTML =
@@ -4259,7 +4420,7 @@
                 <span class="truncate text-xs font-bold text-white">${item.exerciseName}</span>
                 <span class="rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-slate-400">${item.source}</span>
               </div>
-              <div class="mt-0.5 text-[11px] text-slate-400">${when} · Set ${item.setNumber} · ${item.kcal} kcal</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">${when} · Set ${item.setNumber} · ${formatKcal(item.kcal)} kcal</div>
             </div>
             <div class="shrink-0 text-right font-mono-num">
               <div class="text-sm font-bold text-white">${item.amount}${item.mode === 'hold' ? 's' : ' reps'}</div>
@@ -4283,7 +4444,7 @@
     }
 
     // =========================================================================
-    // 18. SETTINGS SYNC & EVENT LISTENERS
+    // 19. SETTINGS SYNC & EVENT LISTENERS
     // =========================================================================
     function syncSettingsUI() {
       const s = state.settings;
@@ -4301,8 +4462,31 @@
       document.querySelectorAll('#countdownSeg .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.cd) === s.countdown));
       document.querySelectorAll('#fitSeg .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.fit === s.videoFit));
 
+      // Body weight drives the MET calorie engine (persisted separately in localStorage)
+      const weightText = String(state.weightKg);
+      if (els.weightKgInput && els.weightKgInput.value !== weightText) {
+        els.weightKgInput.value = weightText;
+      }
+
       syncControlButtons();
       applyVideoTransform();
+    }
+
+    function applyWeightInput({ announce = false } = {}) {
+      const input = els.weightKgInput;
+      if (!input) return;
+      const raw = input.value;
+      const parsed = raw === '' ? NaN : Number(raw);
+      const sanitized = sanitizeWeightKg(parsed);
+      state.weightKg = sanitized;
+      persistWeightKg();
+      // keep the field in sync with the clamped/fallback value (e.g. empty -> 70 kg)
+      if (input.value !== String(sanitized)) {
+        input.value = String(sanitized);
+      }
+      if (announce) {
+        showToast(`Body weight: ${sanitized} kg · MET calories updated`, 1800);
+      }
     }
 
     function bindSwitch(el, key, onChange) {
@@ -4362,6 +4546,20 @@
       els.pauseBtn.addEventListener('click', togglePause);
       els.resetSetBtn.addEventListener('click', () => resetSetState({ keepSetNum: true }));
       els.saveSetBtn.addEventListener('click', () => saveCurrentSetToHistory(false));
+
+      // Body weight input (MET calorie math) — live preview while typing, clamp/persist on commit
+      if (els.weightKgInput) {
+        els.weightKgInput.addEventListener('input', () => {
+          const parsed = Number(els.weightKgInput.value);
+          if (els.weightKgInput.value !== '' && Number.isFinite(parsed) && parsed > 0) {
+            state.weightKg = sanitizeWeightKg(parsed);
+            // Refresh live kcal readout only (analysis-dependent DOM untouched while typing)
+            updateTelemetryUI(null);
+          }
+        });
+        els.weightKgInput.addEventListener('change', () => applyWeightInput({ announce: true }));
+        els.weightKgInput.addEventListener('blur', () => applyWeightInput());
+      }
 
       // Quick Audio cycle: Chime -> Chime + Voice -> Muted
       els.audioCycleBtn.addEventListener('click', () => {
@@ -4546,6 +4744,8 @@
         if (document.visibilityState === 'visible' && state.sourceMode === 'camera') {
           requestWakeLock();
         }
+        // Re-baseline the calorie Δt after any background/foreground switch
+        state.lastCalorieTs = 0;
       });
 
       // Keep waveform crisp on resize
@@ -4563,7 +4763,7 @@
     }
 
     // =========================================================================
-    // 19. BOOTSTRAP
+    // 20. BOOTSTRAP
     // =========================================================================
     renderExerciseRibbon();
     syncSettingsUI();
